@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>信通学院元旦晚会社团报名系统</title>
+    <meta name="description" content="信通学院元旦晚会社团节目报名系统，支持在线报名、数据管理、导出功能">
+    <meta name="keywords" content="元旦晚会,社团报名,信通学院,节目报名,在线报名系统">
+    <meta name="author" content="信通学院">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="信通学院元旦晚会社团报名系统">
+    <meta property="og:description" content="欢迎各社团踊跃报名参加元旦晚会演出！">
+    <meta property="og:image" content="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎭</text></svg>">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="信通学院元旦晚会社团报名系统">
+    <meta property="twitter:description" content="欢迎各社团踊跃报名参加元旦晚会演出！">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎭</text></svg>">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-star header-icon"></i>
+                <h1>信通学院元旦晚会</h1>
+                <p class="subtitle">社团节目报名系统</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2><i class="fas fa-theater-masks"></i> 节目报名表</h2>
+                    <p>欢迎各社团踊跃报名参加元旦晚会演出！</p>
+                </div>
+
+                <form id="registrationForm" class="registration-form">
+                    <!-- 社团基本信息 -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-users"></i> 社团基本信息</h3>
+                        
+                        <div class="form-group">
+                            <label for="clubName">社团名称 <span class="required">*</span></label>
+                            <input type="text" id="clubName" name="clubName" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactPerson">联系人姓名 <span class="required">*</span></label>
+                                <input type="text" id="contactPerson" name="contactPerson" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactPhone">联系电话 <span class="required">*</span></label>
+                                <input type="tel" id="contactPhone" name="contactPhone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail">联系邮箱</label>
+                            <input type="email" id="contactEmail" name="contactEmail">
+                        </div>
+                    </div>
+
+                    <!-- 节目信息 -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-music"></i> 节目信息</h3>
+                        
+                        <div class="form-group">
+                            <label for="programName">节目名称 <span class="required">*</span></label>
+                            <input type="text" id="programName" name="programName" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="programType">节目类型 <span class="required">*</span></label>
+                                <select id="programType" name="programType" required>
+                                    <option value="">请选择节目类型</option>
+                                    <option value="歌曲">歌曲</option>
+                                    <option value="舞蹈">舞蹈</option>
+                                    <option value="小品">小品</option>
+                                    <option value="相声">相声</option>
+                                    <option value="朗诵">朗诵</option>
+                                    <option value="器乐演奏">器乐演奏</option>
+                                    <option value="魔术">魔术</option>
+                                    <option value="其他">其他</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="duration">节目时长（分钟） <span class="required">*</span></label>
+                                <input type="number" id="duration" name="duration" min="1" max="15" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="participantCount">参演人数 <span class="required">*</span></label>
+                            <input type="number" id="participantCount" name="participantCount" min="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="programDescription">节目简介 <span class="required">*</span></label>
+                            <textarea id="programDescription" name="programDescription" rows="4" placeholder="请简要描述节目内容、特色等..." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 技术需求 -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-cog"></i> 技术需求</h3>
+                        
+                        <div class="form-group">
+                            <label>音响设备需求</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="audioNeeds" value="话筒">
+                                    <span class="checkmark"></span>
+                                    话筒
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="audioNeeds" value="音响">
+                                    <span class="checkmark"></span>
+                                    音响
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="audioNeeds" value="背景音乐">
+                                    <span class="checkmark"></span>
+                                    背景音乐
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="audioNeeds" value="乐器接口">
+                                    <span class="checkmark"></span>
+                                    乐器接口
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>灯光设备需求</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="lightingNeeds" value="追光灯">
+                                    <span class="checkmark"></span>
+                                    追光灯
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="lightingNeeds" value="彩色灯光">
+                                    <span class="checkmark"></span>
+                                    彩色灯光
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="lightingNeeds" value="背景投影">
+                                    <span class="checkmark"></span>
+                                    背景投影
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="specialRequirements">其他特殊需求</label>
+                            <textarea id="specialRequirements" name="specialRequirements" rows="3" placeholder="如需要特殊道具、舞台布置等，请详细说明..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 提交按钮 -->
+                    <div class="form-actions">
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-undo"></i> 重置表单
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> 提交报名
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 已报名节目展示 -->
+            <div class="registered-programs">
+                <h2><i class="fas fa-list"></i> 已报名节目</h2>
+                <div id="programsList" class="programs-list">
+                    <!-- 动态加载已报名的节目 -->
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 信通学院学生会 | 元旦晚会组委会</p>
+        </footer>
+    </div>
+
+    <!-- 成功提示模态框 -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-check-circle success-icon"></i>
+                <h3>报名成功！</h3>
+            </div>
+            <div class="modal-body">
+                <p>您的节目已成功提交报名，我们会尽快与您联系确认相关事宜。</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal()">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

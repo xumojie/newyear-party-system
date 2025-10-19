@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>元旦晚会报名管理系统</title>
+    <meta name="description" content="元旦晚会报名数据管理后台，支持查看统计、导出数据、管理节目信息">
+    <meta name="keywords" content="报名管理,数据统计,元旦晚会,管理后台">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .admin-nav {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .nav-btn {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 5px solid #667eea;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .programs-table {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .table th,
+        .table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 5px;
+            font-size: 0.8rem;
+        }
+        
+        .btn-edit {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-view {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .search-filter {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+        }
+        
+        .filter-select {
+            padding: 10px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            min-width: 150px;
+        }
+        
+        .export-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .program-type-chart {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .chart-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .chart-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="admin-header">
+            <h1><i class="fas fa-cogs"></i> 元旦晚会报名管理系统</h1>
+            <p>管理和统计社团节目报名信息</p>
+        </header>
+
+        <nav class="admin-nav">
+            <a href="index.html" class="nav-btn">
+                <i class="fas fa-plus"></i> 新增报名
+            </a>
+            <button class="nav-btn" onclick="refreshData()">
+                <i class="fas fa-sync"></i> 刷新数据
+            </button>
+            <button class="nav-btn" onclick="loadDemoData()" style="background: #28a745;">
+                <i class="fas fa-theater-masks"></i> 加载演示数据
+            </button>
+            <button class="nav-btn" onclick="exportData()">
+                <i class="fas fa-download"></i> 导出数据
+            </button>
+            <button class="nav-btn" onclick="clearAllData()" style="background: #dc3545;">
+                <i class="fas fa-trash"></i> 清空数据
+            </button>
+        </nav>
+
+        <!-- 统计卡片 -->
+        <div class="stats-grid" id="statsGrid">
+            <!-- 动态生成统计卡片 -->
+        </div>
+
+        <!-- 节目类型统计图表 -->
+        <div class="chart-container">
+            <h3><i class="fas fa-chart-pie"></i> 节目类型分布</h3>
+            <div class="program-type-chart" id="programTypeChart">
+                <!-- 动态生成图表 -->
+            </div>
+        </div>
+
+        <!-- 导出功能 -->
+        <div class="export-section">
+            <h3><i class="fas fa-file-export"></i> 数据导出</h3>
+            <p>选择导出格式和内容</p>
+            <div style="margin-top: 15px;">
+                <button class="btn btn-primary" onclick="exportToJSON()">
+                    <i class="fas fa-file-code"></i> 导出JSON
+                </button>
+                <button class="btn btn-primary" onclick="exportToCSV()">
+                    <i class="fas fa-file-csv"></i> 导出CSV
+                </button>
+                <button class="btn btn-primary" onclick="exportToHTML()">
+                    <i class="fas fa-file-alt"></i> 导出HTML报告
+                </button>
+            </div>
+        </div>
+
+        <!-- 节目列表 -->
+        <div class="programs-table">
+            <h3><i class="fas fa-table"></i> 报名节目列表</h3>
+            
+            <!-- 搜索和筛选 -->
+            <div class="search-filter">
+                <input type="text" class="search-input" id="searchInput" placeholder="搜索节目名称、社团名称或联系人...">
+                <select class="filter-select" id="typeFilter">
+                    <option value="">所有类型</option>
+                    <option value="歌曲">歌曲</option>
+                    <option value="舞蹈">舞蹈</option>
+                    <option value="小品">小品</option>
+                    <option value="相声">相声</option>
+                    <option value="朗诵">朗诵</option>
+                    <option value="器乐演奏">器乐演奏</option>
+                    <option value="魔术">魔术</option>
+                    <option value="其他">其他</option>
+                </select>
+                <select class="filter-select" id="sortBy">
+                    <option value="registrationTime">按报名时间</option>
+                    <option value="programName">按节目名称</option>
+                    <option value="clubName">按社团名称</option>
+                    <option value="duration">按节目时长</option>
+                    <option value="participantCount">按参演人数</option>
+                </select>
+            </div>
+
+            <table class="table" id="programsTable">
+                <thead>
+                    <tr>
+                        <th>节目名称</th>
+                        <th>社团名称</th>
+                        <th>类型</th>
+                        <th>联系人</th>
+                        <th>联系电话</th>
+                        <th>参演人数</th>
+                        <th>时长(分钟)</th>
+                        <th>报名时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="programsTableBody">
+                    <!-- 动态生成表格内容 -->
+                </tbody>
+            </table>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2024 信通学院学生会 | 元旦晚会组委会 | 管理系统</p>
+        </footer>
+    </div>
+
+    <!-- 节目详情模态框 -->
+    <div id="programModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-info-circle"></i> 节目详情</h3>
+            </div>
+            <div class="modal-body" id="programDetails">
+                <!-- 动态生成节目详情 -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+    <script src="demo-data.js"></script>
+</body>
+</html>
